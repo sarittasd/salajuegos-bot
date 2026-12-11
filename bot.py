@@ -363,7 +363,6 @@ async def start(update, context):
     await update.message.reply_text(mensaje)
     
 def main() -> None:
-    
     await update.message.reply_text(mensaje)
     app = ApplicationBuilder().token(TOKEN).build()
     app.add_handler(CommandHandler("luzverde", lanzar_luz_verde))
