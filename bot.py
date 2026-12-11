@@ -361,7 +361,20 @@ async def start(update, context):
         "• /puntos - Ver tus puntos acumulados"
     )
     await update.message.reply_text(mensaje)
-    
+
+async def puntos(update, context):
+    estado = cargar_estado()  # Usa tu función actual de carga
+    user_id = str(update.effective_user.id)
+    nombre = update.effective_user.first_name or "Jugador"
+
+    # Ajusta la clave según cómo guardes los puntos dentro de `estado`
+    # Por ejemplo, si usas estado.get("puntos", {}).get(user_id, 0):
+    mis_puntos = estado.get("puntos", {}).get(user_id, 0)
+
+    await update.message.reply_text(
+        f"{nombre}, tienes {mis_puntos} puntos acumulados."
+    )
+
 def main() -> None:
     app = ApplicationBuilder().token(TOKEN).build()
     app.add_handler(CommandHandler("luzverde", lanzar_luz_verde))
@@ -372,6 +385,7 @@ def main() -> None:
     app.add_handler(CallbackQueryHandler(boton_trivial, pattern=r"^triv\|\d+\|\d+$"))
     app.add_handler(CallbackQueryHandler(boton_parejas, pattern=r"^par\|\d+$"))
     app.add_handler(CommandHandler("start", start))
+    app.add_handler(CommandHandler("puntos", puntos))
     app.run_polling()
 
 
