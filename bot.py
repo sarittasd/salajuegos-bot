@@ -352,8 +352,19 @@ async def boton_parejas(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
 
     await query.edit_message_reply_markup(reply_markup=construir_teclado_parejas(partida))
 
-
+async def start(update, context):
+    mensaje = (
+        "¡Bienvenido a Salajuegos!\n\n"
+        "Comandos disponibles:\n"
+        "• /trivial - Jugar al trivial\n"
+        "• /parejas - Juego de las parejas\n"
+        "• /puntos - Ver tus puntos acumulados"
+    )
+    await update.message.reply_text(mensaje)
+    
 def main() -> None:
+    
+    await update.message.reply_text(mensaje)
     app = ApplicationBuilder().token(TOKEN).build()
     app.add_handler(CommandHandler("luzverde", lanzar_luz_verde))
     app.add_handler(CommandHandler("cerrar_juego", cerrar_juego))
@@ -362,6 +373,7 @@ def main() -> None:
     app.add_handler(CallbackQueryHandler(boton_avanzar, pattern="^avanzar_luz$"))
     app.add_handler(CallbackQueryHandler(boton_trivial, pattern=r"^triv\|\d+\|\d+$"))
     app.add_handler(CallbackQueryHandler(boton_parejas, pattern=r"^par\|\d+$"))
+    app.add_handler(CommandHandler("start", start))
     app.run_polling()
 
 
